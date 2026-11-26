@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScpPortal.Api/ScpPortal.Api.csproj" />
+    <Project Path="src/ScpPortal.Application/ScpPortal.Application.csproj" />
+    <Project Path="src/ScpPortal.Domain/ScpPortal.Domain.csproj" />
+    <Project Path="src/ScpPortal.Infrastructure/ScpPortal.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,12 @@
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/bin/Debug/net10.0/ScpPortal.Domain.deps.json
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/bin/Debug/net10.0/ScpPortal.Domain.dll
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/bin/Debug/net10.0/ScpPortal.Domain.pdb
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/ScpPortal.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/ScpPortal.Domain.AssemblyInfoInputs.cache
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/ScpPortal.Domain.AssemblyInfo.cs
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/ScpPortal.Domain.csproj.CoreCompileInputs.cache
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/ScpPortal.Domain.sourcelink.json
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/ScpPortal.Domain.dll
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/refint/ScpPortal.Domain.dll
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/ScpPortal.Domain.pdb
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Domain/obj/Debug/net10.0/ref/ScpPortal.Domain.dll
