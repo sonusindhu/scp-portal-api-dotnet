@@ -16,3 +16,5 @@
 /Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Infrastructure/obj/Debug/net10.0/refint/ScpPortal.Infrastructure.dll
 /Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Infrastructure/obj/Debug/net10.0/ScpPortal.Infrastructure.pdb
 /Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Infrastructure/obj/Debug/net10.0/ref/ScpPortal.Infrastructure.dll
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Infrastructure/bin/Debug/net10.0/ScpPortal.Infrastructure.runtimeconfig.json
+/Users/sonu/Documents/dotnet/scp-portal-api-dotnet/src/ScpPortal.Infrastructure/obj/Debug/net10.0/ScpPortal.Infrastructure.genruntimeconfig.cache

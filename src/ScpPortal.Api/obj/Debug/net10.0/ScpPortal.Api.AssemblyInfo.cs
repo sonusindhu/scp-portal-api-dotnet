@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ScpPortal.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+198997a5c7cc407bd56b5df2e9021f022896d6a3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+356d9b6eaca8499a0e752a26849cc5aa919bf612")]
 [assembly: System.Reflection.AssemblyProductAttribute("ScpPortal.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ScpPortal.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
