@@ -1,76 +1,105 @@
 
-# Build output
-[Bb]in/
-[Oo]bj/
-[Dd]ebug/
-[Rr]elease/
-artifacts/
+# ==========================================
+# .NET build output (all project levels)
+# ==========================================
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/artifacts/
 
-# Visual Studio / Rider / VS Code
+# ==========================================
+# Visual Studio
+# ==========================================
 .vs/
-.idea/
-.vscode/
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
+
+# ==========================================
+# VS Code
+# ==========================================
+.vscode/
+!.vscode/extensions.json
+
+# ==========================================
+# JetBrains Rider
+# ==========================================
+.idea/
+*.sln.iml
 *.DotSettings.user
 
-# .NET tooling
+# ==========================================
+# .NET / NuGet
+# ==========================================
 *.dll
 *.exe
 *.pdb
 *.cache
-project.lock.json
-project.fragment.lock.json
-
-# NuGet
 *.nupkg
 *.snupkg
 .nuget/
+project.lock.json
+project.fragment.lock.json
 
-# Test results
-[Tt]est[Rr]esult*/
-[Bb]uild[Ll]og.*
-
-# Coverage
+# ==========================================
+# Test results and coverage
+# ==========================================
+**/TestResults/
+*.trx
 coverage/
 coverage.*
 *.coverage
 *.coveragexml
 
+# ==========================================
 # Logs
+# ==========================================
 *.log
 logs/
 
+# ==========================================
 # Environment variables and secrets
+# ==========================================
 .env
 .env.*
 !.env.example
 secrets.json
-appsettings.*.local.json
+**/appsettings.*.local.json
+**/launchSettings.local.json
 
-# User-specific settings
-launchSettings.local.json
+# Keep normal application settings tracked
+!appsettings.json
+!appsettings.Development.json
 
+# ==========================================
 # Docker
+# ==========================================
 .docker/
 docker-compose.override.yml
 
-# OS files
+# ==========================================
+# macOS / Windows
+# ==========================================
 .DS_Store
 .AppleDouble
 .LSOverride
 Thumbs.db
+Desktop.ini
 
+# ==========================================
 # Temporary files
+# ==========================================
 *.tmp
 *.temp
 *.bak
 *.swp
 *~
 
+# ==========================================
 # Local database backups
+# ==========================================
 *.dump
 *.sql.gz
 *.backup
