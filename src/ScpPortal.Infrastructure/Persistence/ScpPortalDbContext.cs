@@ -1,3 +1,4 @@
+
 using Microsoft.EntityFrameworkCore;
 using ScpPortal.Domain.Entities;
 
@@ -15,5 +16,38 @@ public sealed class ScpPortalDbContext(
 
         modelBuilder.ApplyConfigurationsFromAssembly(
             typeof(ScpPortalDbContext).Assembly);
+    }
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        UpdateTimestamps();
+
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(
+        bool acceptAllChangesOnSuccess,
+        CancellationToken cancellationToken = default)
+    {
+        UpdateTimestamps();
+
+        return base.SaveChangesAsync(
+            acceptAllChangesOnSuccess,
+            cancellationToken);
+    }
+
+    private void UpdateTimestamps()
+    {
+        var modifiedUsers = ChangeTracker
+            .Entries<User>()
+            .Where(entry => entry.State == EntityState.Modified);
+
+        foreach (var entry in modifiedUsers)
+        {
+            entry.Property(user => user.UpdatedAt).CurrentValue =
+                DateTime.UtcNow;
+
+            entry.Property(user => user.UpdatedAt).IsModified = true;
+        }
     }
 }

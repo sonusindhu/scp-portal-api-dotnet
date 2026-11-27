@@ -21,7 +21,7 @@ public class User
 
     public string? PasswordResetToken { get; set; }
 
-    public int? PasswordResetTokenExpiresAt { get; set; }
+    public long? PasswordResetTokenExpiresAt { get; set; }
 
     public string? EmailProofToken { get; set; }
 
