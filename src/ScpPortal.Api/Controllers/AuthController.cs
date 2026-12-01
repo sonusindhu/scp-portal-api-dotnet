@@ -72,4 +72,65 @@ public sealed class AuthController(
     }
 
 
+    [HttpPost("send-password")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> SendPassword(
+        [FromBody] SendPasswordRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await authService.SendPasswordAsync(
+            request,
+            cancellationToken);
+
+        if (!result.EmailExists)
+        {
+            return Ok(new
+            {
+                status = true,
+                message = "If the email exists, password reset instructions have been sent."
+            });
+        }
+
+        return Ok(new
+        {
+            status = true,
+            message = "Password reset token generated successfully.",
+            data = new
+            {
+                token = result.Token
+            }
+        });
+    }
+
+
+    [HttpPost("update-password")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> UpdatePassword(
+        [FromBody] UpdatePasswordRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await authService.UpdatePasswordAsync(
+            request,
+            cancellationToken);
+
+        if (!result.Succeeded)
+        {
+            return BadRequest(new
+            {
+                status = false,
+                message = "Invalid or expired password reset token."
+            });
+        }
+
+        return Ok(new
+        {
+            status = true,
+            message = "Password has been updated successfully."
+        });
+    }
+
+
+
 }
