@@ -147,4 +147,39 @@ public sealed class AuthService(
 
         return UpdatePasswordResult.Success();
     }
+
+
+    public async Task<UserProfileResponse?> GetUserProfileAsync(
+        int userId,
+        CancellationToken cancellationToken = default)
+    {
+        var user = await userRepository.GetByIdAsync(
+            userId,
+            cancellationToken);
+
+        if (user is null)
+        {
+            return null;
+        }
+
+        return new UserProfileResponse
+        {
+            Id = user.Id,
+            Email = user.Email,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            FullName = user.FullName,
+            IsSuperAdmin = user.IsSuperAdmin,
+            IsAdmin = user.IsAdmin,
+            UserImage = user.UserImage,
+            JobTitle = user.JobTitle,
+            Department = user.Department,
+            Location = user.Location,
+            PhoneNumber = user.PhoneNumber,
+            Extension = user.Extension,
+            CreatedAt = user.CreatedAt,
+            UpdatedAt = user.UpdatedAt
+        };
+    }
+
 }

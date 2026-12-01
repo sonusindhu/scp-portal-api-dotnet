@@ -6,6 +6,7 @@ using ScpPortal.Infrastructure;
 using ScpPortal.Infrastructure.Security;
 using ScpPortal.Application;
 using Scalar.AspNetCore;
+using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,11 +50,22 @@ builder.Services
             ValidateLifetime = true,
             ClockSkew = TimeSpan.Zero,
 
-            NameClaimType = "id"
+            NameClaimType = ClaimTypes.Name
         };
     });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", policy =>
+        policy.RequireAssertion(context =>
+            context.User.HasClaim("isAdmin", "True") ||
+            context.User.HasClaim("isAdmin", "true") ||
+            context.User.HasClaim("isSuperAdmin", "True") ||
+            context.User.HasClaim("isSuperAdmin", "true")));
+
+    options.AddPolicy("SuperAdminOnly", policy =>
+        policy.RequireClaim("isSuperAdmin", "True", "true"));
+});
 
 builder.Services.AddControllers();
 

@@ -25,7 +25,10 @@ public sealed class JwtTokenGenerator(
 
         var claims = new[]
         {
-            new Claim("id", user.Id.ToString())
+            new Claim("id", user.Id.ToString()),
+            new Claim(ClaimTypes.Name, user.FullName ?? string.Empty),
+            new Claim("isAdmin", (user.IsAdmin ?? false).ToString()),
+            new Claim("isSuperAdmin", (user.IsSuperAdmin ?? false).ToString())
         };
 
         var token = new JwtSecurityToken(

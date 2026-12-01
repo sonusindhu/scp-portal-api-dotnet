@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ScpPortal.Application.DTOs.Auth;
 using ScpPortal.Application.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ScpPortal.Api.Controllers;
 
@@ -131,6 +132,40 @@ public sealed class AuthController(
         });
     }
 
+    [Authorize]
+    [HttpGet("me")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetCurrentUser(
+        CancellationToken cancellationToken)
+    {
+        var userIdClaim = User.FindFirst("id")?.Value;
+
+        if (!int.TryParse(userIdClaim, out var userId))
+        {
+            return Unauthorized();
+        }
+
+        var profile = await authService.GetUserProfileAsync(
+            userId,
+            cancellationToken);
+
+        if (profile is null)
+        {
+            return NotFound(new
+            {
+                status = false,
+                message = "User not found."
+            });
+        }
+
+        return Ok(new
+        {
+            status = true,
+            data = profile
+        });
+    }
 
 
 }
